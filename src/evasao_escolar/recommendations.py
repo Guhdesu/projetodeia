@@ -704,6 +704,92 @@ POLICY_DATABASE: dict[str, list[Recommendation]] = {
             publico_alvo="Escolas públicas municipais, especialmente as de menor porte",
         ),
     ],
+
+    # ── h) Renda e Programas Sociais ─────────────────────────────────────
+    "baixa_renda": [
+        Recommendation(
+            titulo="Programa Pé-de-Meia",
+            descricao=(
+                "Incentivo financeiro-educacional, na modalidade de poupança, destinado "
+                "a promover a permanência e a conclusão escolar de estudantes matriculados "
+                "no ensino médio público. Garante auxílio mensal e bônus por aprovação."
+            ),
+            nivel_atuacao="federal",
+            prazo="curto",
+            impacto_estimado=0.35,
+            evidencia="MEC (2024): Programa desenhado para reduzir em até 40% a evasão no EM.",
+            categoria="economica",
+            publico_alvo="Estudantes de baixa renda inscritos no CadÚnico",
+        ),
+    ],
+
+    # ── i) Trabalho na Adolescência ──────────────────────────────────────
+    "trabalha_sim": [
+        Recommendation(
+            titulo="Jovem Aprendiz com Flexibilidade de Turnos",
+            descricao=(
+                "Articulação entre a escola e empresas locais para garantir que a carga "
+                "horária de trabalho do jovem aprendiz não conflite com os estudos, "
+                "oferecendo apoio pedagógico extra."
+            ),
+            nivel_atuacao="municipio",
+            prazo="medio",
+            impacto_estimado=0.25,
+            evidencia="Estudos do IPEA mostram que o trabalho protegido previne o abandono definitivo.",
+            categoria="economica",
+            publico_alvo="Alunos que trabalham",
+        ),
+    ],
+
+    # ── j) Conectividade ──────────────────────────────────────────────────
+    "sem_internet": [
+        Recommendation(
+            titulo="Programa Educação Conectada (Distribuição de Chips)",
+            descricao=(
+                "Distribuição de chips com pacote de dados e tablets para estudantes "
+                "sem acesso à internet em casa, viabilizando pesquisas e uso de "
+                "plataformas digitais de ensino."
+            ),
+            nivel_atuacao="estado",
+            prazo="curto",
+            impacto_estimado=0.20,
+            evidencia="FNDE/MEC (2021): Lei da Conectividade garantiu acesso durante e pós-pandemia.",
+            categoria="infraestrutura",
+            publico_alvo="Alunos sem acesso à internet",
+        ),
+    ],
+
+    # ── k) Vulnerabilidades de Gênero e Raça ─────────────────────────────
+    "vulnerabilidade_genero_raca": [
+        Recommendation(
+            titulo="Prevenção à Gravidez na Adolescência e Apoio à Maternidade",
+            descricao=(
+                "Ações intersetoriais com a Saúde (PSE) para educação sexual e "
+                "garantia de creches/berçários nas escolas para mães adolescentes, "
+                "principal causa de abandono entre meninas."
+            ),
+            nivel_atuacao="municipio",
+            prazo="medio",
+            impacto_estimado=0.28,
+            evidencia="UNICEF e OPAS: Gravidez responde por cerca de 30% da evasão feminina.",
+            categoria="social",
+            publico_alvo="Adolescentes do sexo feminino",
+        ),
+        Recommendation(
+            titulo="Educação Antirracista e Promoção da Equidade",
+            descricao=(
+                "Implementação rigorosa da Lei 10.639/03, formação de professores "
+                "para uma cultura antirracista e combate direto à discriminação, "
+                "que afasta jovens negros da escola."
+            ),
+            nivel_atuacao="escola",
+            prazo="longo",
+            impacto_estimado=0.15,
+            evidencia="IBGE/PNAD: Jovens pretos e pardos têm risco 40% maior de evasão.",
+            categoria="social",
+            publico_alvo="Toda a comunidade escolar",
+        ),
+    ],
 }
 
 
@@ -726,6 +812,13 @@ _FACTOR_KEY_MAP: dict[str, str] = {
     "faixa_etaria_20_mais": "faixa_20_mais",
     # Dependência
     "dependencia_administrativa_municipal": "dependencia_municipal",
+    # Novos
+    "renda_per_capita_faixa_Ate 1/2 salario": "baixa_renda",
+    "trabalha_Sim": "trabalha_sim",
+    "acesso_internet_Nao": "sem_internet",
+    "raca_cor_Preta": "vulnerabilidade_genero_raca",
+    "raca_cor_Parda": "vulnerabilidade_genero_raca",
+    "sexo_Feminino": "vulnerabilidade_genero_raca",
 }
 
 
@@ -797,6 +890,27 @@ def get_recommendations(
         dep = str(student["dependencia_administrativa"]).strip().lower()
         if dep == "municipal":
             matched_keys.add("dependencia_municipal")
+            
+    if pd.notna(student.get("renda_per_capita_faixa")):
+        if "Ate 1/2" in str(student["renda_per_capita_faixa"]):
+            matched_keys.add("baixa_renda")
+            
+    if pd.notna(student.get("trabalha")) and str(student["trabalha"]).strip().lower() == "sim":
+        matched_keys.add("trabalha_sim")
+        
+    if pd.notna(student.get("acesso_internet")) and str(student["acesso_internet"]).strip().lower() == "nao":
+        matched_keys.add("sem_internet")
+        
+    if pd.notna(student.get("sexo")) and str(student["sexo"]).strip().lower() == "feminino":
+        matched_keys.add("vulnerabilidade_genero_raca")
+        
+    if pd.notna(student.get("raca_cor")):
+        raca = str(student["raca_cor"]).strip().lower()
+        if raca in ["preta", "parda", "indígena", "indigena"]:
+            matched_keys.add("vulnerabilidade_genero_raca")
+
+    # Coleta todas as recomendações
+    results = []
 
     distorcao = pd.to_numeric(
         student.get("distorcao_idade_serie"), errors="coerce"

@@ -14,6 +14,7 @@ NUMERIC_FEATURES = [
     "serie",
     "distorcao_idade_serie",
     "historico_reprovacoes",
+    "distancia_escola_km",
 ]
 
 CATEGORICAL_FEATURES = [
@@ -21,6 +22,12 @@ CATEGORICAL_FEATURES = [
     "localizacao_escola",
     "dependencia_administrativa",
     "situacao_final_2022",
+    "renda_per_capita_faixa",
+    "participacao_programas_sociais",
+    "trabalha",
+    "acesso_internet",
+    "sexo",
+    "raca_cor",
 ]
 
 FEATURE_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES

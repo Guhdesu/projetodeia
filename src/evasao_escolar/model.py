@@ -48,7 +48,7 @@ def build_preprocessor() -> ColumnTransformer:
     )
 
 
-def build_model(model_name: str = "random_forest") -> Pipeline:
+def build_model(model_name: str = "xgboost") -> Pipeline:
     if model_name == "logistic_regression":
         estimator = LogisticRegression(max_iter=1_000, class_weight="balanced")
     elif model_name == "xgboost":
@@ -109,7 +109,7 @@ def evaluate_baselines(df: pd.DataFrame, random_state: int = 42) -> list[Trainin
 
 def train_final_model(
     df: pd.DataFrame,
-    model_name: str = "random_forest",
+    model_name: str = "xgboost",
     use_smote: bool = True,
     random_state: int = 42,
 ) -> Pipeline:
@@ -133,20 +133,34 @@ def train_final_model(
     return pipeline
 
 
-def tune_random_forest(df: pd.DataFrame) -> GridSearchCV:
+def tune_xgboost(df: pd.DataFrame) -> GridSearchCV:
     x, y = split_features_target(df)
-    pipeline = build_model("random_forest")
+    
+    # Base pipeline without classifier
+    from imblearn.over_sampling import SMOTE
+    from imblearn.pipeline import Pipeline as ImbPipeline
+    from xgboost import XGBClassifier
+    
+    pipeline = ImbPipeline(
+        steps=[
+            ("preprocessor", build_preprocessor()),
+            ("smote", SMOTE(random_state=42)),
+            ("classifier", XGBClassifier(eval_metric="logloss", random_state=42)),
+        ]
+    )
+    
     param_grid = {
-        "classifier__n_estimators": [150, 250],
-        "classifier__max_depth": [None, 8, 14],
-        "classifier__min_samples_leaf": [1, 3],
+        "classifier__n_estimators": [100, 250, 500],
+        "classifier__max_depth": [4, 6, 8],
+        "classifier__learning_rate": [0.01, 0.05, 0.1],
+        "classifier__subsample": [0.8, 1.0],
     }
     cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
 
     search = GridSearchCV(
         pipeline,
         param_grid=param_grid,
-        scoring="f1",
+        scoring="roc_auc",
         cv=cv,
         n_jobs=-1,
         verbose=1,

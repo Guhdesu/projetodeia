@@ -124,6 +124,35 @@ SCENARIOS: list[InterventionScenario] = [
             "localizacao_escola para 'urbana' e situacao_final_2022 para 'aprovado'."
         ),
     ),
+    InterventionScenario(
+        nome="Inclusão no Programa Pé-de-Meia",
+        descricao=(
+            "Inclusão do aluno em programa de incentivo financeiro educacional, "
+            "que exige frequência mínima e aprovação."
+        ),
+        alteracoes={"participacao_programas_sociais": "Sim"},
+        impacto_descricao="Altera participacao_programas_sociais para 'Sim'.",
+    ),
+    InterventionScenario(
+        nome="Conectividade e Inclusão Digital",
+        descricao=(
+            "Garantia de acesso à internet domiciliar (distribuição de chips/tablets) "
+            "para inclusão digital e pesquisa."
+        ),
+        alteracoes={"acesso_internet": "Sim"},
+        impacto_descricao="Altera acesso_internet para 'Sim'.",
+    ),
+    InterventionScenario(
+        nome="Jovem Aprendiz Protegido",
+        descricao=(
+            "Se o aluno trabalha, garante que seja via Jovem Aprendiz com "
+            "acompanhamento e carga horária adequada."
+        ),
+        # Simulamos que ele deixa de "trabalhar" informalmente e passa a ter a proteção do programa
+        # (participacao_programas_sociais = Sim) e talvez reduz a carga horária se trabalhava demais
+        alteracoes={"participacao_programas_sociais": "Sim"},
+        impacto_descricao="Altera participacao_programas_sociais para 'Sim'.",
+    ),
 ]
 
 
@@ -345,9 +374,12 @@ def simulate_batch(
         "total_alunos": len(dataset),
         "risco_medio_antes": round(risco_medio_antes, 4),
         "risco_medio_depois": round(risco_medio_depois, 4),
-        "reducao_media_absoluta": round(reducao_media, 4),
+        "reducao_media": round(reducao_media, 4),
         "reducao_media_percentual": round(reducao_media_pct, 2),
         "alto_risco_antes": alto_risco_antes,
         "alto_risco_depois": alto_risco_depois,
         "alunos_reclassificados": reclassificados,
+        "alunos_saindo_alto_risco": reclassificados,
+        "riscos_originais": probas_orig,
+        "riscos_simulados": probas_sim,
     }

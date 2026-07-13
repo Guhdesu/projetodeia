@@ -117,16 +117,13 @@ with st.form("student_form"):
     num_values: dict[str, float] = {}
 
     # Defaults razoáveis para cada feature numérica
+    # Defaults (default, min, max, step)
     num_defaults = {
-        "taxa_reprovacao": (0.0, 0.0, 1.0, 0.05),
-        "nota_media": (6.0, 0.0, 10.0, 0.1),
-        "frequencia": (80.0, 0.0, 100.0, 1.0),
-        "horas_estudo_semana": (5.0, 0.0, 40.0, 0.5),
+        "idade": (16.0, 10.0, 30.0, 1.0),
+        "serie": (1.0, 1.0, 3.0, 1.0),
+        "distorcao_idade_serie": (0.0, 0.0, 10.0, 1.0),
+        "historico_reprovacoes": (0.0, 0.0, 10.0, 1.0),
         "distancia_escola_km": (3.0, 0.0, 100.0, 0.5),
-        "defasagem_idade_serie": (0.0, 0.0, 8.0, 1.0),
-        "qtd_mudancas_escola": (0.0, 0.0, 10.0, 1.0),
-        "taxa_distorcao_turma": (0.15, 0.0, 1.0, 0.01),
-        "ideb_escola": (5.0, 0.0, 10.0, 0.1),
     }
 
     for idx, col_name in enumerate(NUMERIC_FEATURES):
