@@ -278,7 +278,7 @@ def main():
 
         st.markdown(
             '<p style="color: #718096; font-size: 0.8rem;">'
-            "📊 Modelo: Random Forest + SMOTE<br>"
+            "📊 Modelo: XGBoost + SMOTE<br>"
             "📁 Dataset: 2.500 amostras sinteticas<br>"
             "🎯 Baseado no Censo Escolar INEP"
             "</p>",
