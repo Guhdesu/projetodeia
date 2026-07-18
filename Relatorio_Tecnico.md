@@ -70,3 +70,13 @@ O **Educa.ai** atinge sua missão primária: sai do escopo da análise reativa (
 1. **Integração Real-Time via API**: Em vez de usar arquivos CSV ou bancos estáticos, conectaríamos o projeto ao Diário de Classe Digital do Estado e às bases do Governo Federal (CadÚnico/MDS) para inferência diária.
 2. **Processamento de Linguagem Natural (NLP)**: Muitos sinais de evasão estão nos "textos" dos professores (as anotações no diário sobre comportamento e apatia). Utilizaríamos um modelo LLM (como Gemini ou BERT) para classificar o sentimento das anotações qualitativas e alimentar o XGBoost com uma feature de "risco emocional/comportamental".
 3. **Plataforma para Pais e Comunidade**: Expandiríamos a visão das políticas para um aplicativo onde as famílias recebem suporte, mensagens e avisos diretos sobre os benefícios que o estudante tem direito, facilitando a retenção escolar através do engajamento comunitário.
+
+---
+
+## 7. Referências Bibliográficas
+
+1. **INEP - Instituto Nacional de Estudos e Pesquisas Educacionais Anísio Teixeira**. (2023). *Resumo Técnico do Censo da Educação Básica 2022*. Brasília: MEC.
+2. **UNICEF Brasil**. (2021). *Cenário da Exclusão Escolar no Brasil - Trajetórias de Sucesso Escolar*. Fundo das Nações Unidas para a Infância.
+3. **IBGE - Instituto Brasileiro de Geografia e Estatística**. (2022). *Pesquisa Nacional por Amostra de Domicílios Contínua (PNAD Contínua): Educação*.
+4. **Chen, T., & Guestrin, C.** (2016). *XGBoost: A Scalable Tree Boosting System*. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16).
+5. **O'Neil, C.** (2016). *Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy*. Crown Publishing Group. (Referência teórica para a seção de Ética e Limitações).
